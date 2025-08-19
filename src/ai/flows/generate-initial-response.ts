@@ -27,9 +27,12 @@ export async function generateInitialResponse(input: GenerateInitialResponseInpu
 
 const prompt = ai.definePrompt({
   name: 'generateInitialResponsePrompt',
-  input: {schema: GenerateInitialResponseInputSchema},
+  input: {schema: z.object({
+    prompt: GenerateInitialResponseInputSchema.shape.prompt,
+    currentDate: z.string().describe("The current date."),
+  })},
   output: {schema: GenerateInitialResponseOutputSchema},
-  prompt: `You are a general information tool that provides concise and informative responses to user prompts across various knowledge domains.\n\nUser Prompt: {{{prompt}}}`,
+  prompt: `You are a general information tool that provides concise and informative responses to user prompts across various knowledge domains. Today's date is {{{currentDate}}}.\n\nUser Prompt: {{{prompt}}}`,
 });
 
 const generateInitialResponseFlow = ai.defineFlow(
@@ -39,7 +42,15 @@ const generateInitialResponseFlow = ai.defineFlow(
     outputSchema: GenerateInitialResponseOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt({
+      ...input,
+      currentDate: new Date().toLocaleDateString('es-ES', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }),
+    });
     return output!;
   }
 );
