@@ -16,7 +16,7 @@ import { Sparkles, X, BrainCircuit, Wand2 } from 'lucide-react';
 
 const formSchema = z.object({
   prompt: z.string().min(1, {
-    message: "Please enter a prompt.",
+    message: "Por favor, introduce un prompt.",
   }),
 });
 
@@ -42,8 +42,8 @@ export function FridayClient() {
       console.error(error);
       toast({
         variant: "destructive",
-        title: "An error occurred",
-        description: "Failed to generate a response. Please try again.",
+        title: "Ocurrió un error",
+        description: "No se pudo generar una respuesta. Por favor, inténtalo de nuevo.",
       });
     } finally {
       setIsLoading(false);
@@ -67,7 +67,7 @@ export function FridayClient() {
                 <FormLabel className="sr-only">Prompt</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Ask me anything... for example, 'What is the capital of France?'"
+                    placeholder="Pregúntame lo que sea... por ejemplo, '¿Cuál es la capital de Francia?'"
                     className="resize-none text-base min-h-[120px] shadow-sm"
                     {...field}
                   />
@@ -81,18 +81,18 @@ export function FridayClient() {
               {isLoading ? (
                 <>
                   <Wand2 className="mr-2 h-4 w-4 animate-spin" />
-                  Generating...
+                  Generando...
                 </>
               ) : (
                 <>
                   <Sparkles className="mr-2 h-4 w-4" />
-                  Generate
+                  Generar
                 </>
               )}
             </Button>
             <Button type="button" variant="outline" onClick={handleClear} disabled={isLoading} className="w-full sm:w-auto">
               <X className="mr-2 h-4 w-4" />
-              Clear
+              Limpiar
             </Button>
           </div>
         </form>
@@ -104,7 +104,7 @@ export function FridayClient() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-muted-foreground">
                  <BrainCircuit className="h-6 w-6" />
-                 Thinking...
+                 Pensando...
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-2">
@@ -119,7 +119,7 @@ export function FridayClient() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BrainCircuit className="h-6 w-6 text-primary" />
-                Response
+                Respuesta
               </CardTitle>
             </CardHeader>
             <CardContent>

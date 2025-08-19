@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Friday | Your AI Assistant',
-  description: 'An AI-powered tool for generating concise and informative responses to your prompts.',
+  title: 'Friday | Tu Asistente de IA',
+  description: 'Una herramienta impulsada por IA para generar respuestas concisas e informativas a tus prompts.',
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="es" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -7,7 +7,7 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-headline font-bold text-primary tracking-tight">Friday</h1>
           <p className="mt-2 sm:mt-3 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
-            Your friendly AI assistant for quick and concise information.
+            Tu amigable asistente de IA para obtener información rápida y concisa.
           </p>
         </div>
       </header>
@@ -15,7 +15,7 @@ export default function Home() {
         <FridayClient />
       </main>
       <footer className="py-4 text-center text-sm text-muted-foreground">
-        <p>Powered by GenAI</p>
+        <p>Desarrollado por GenAI</p>
       </footer>
     </div>
   );
