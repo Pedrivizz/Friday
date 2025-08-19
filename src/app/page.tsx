@@ -1,4 +1,5 @@
 import { FridayClient } from '@/components/friday-client';
+import { DateTimeDisplay } from '@/components/date-time-display';
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
           <p className="mt-2 sm:mt-3 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">
             Tu amigable asistente de IA para obtener información rápida y concisa.
           </p>
+          <DateTimeDisplay />
         </div>
       </header>
       <main className="flex-grow">

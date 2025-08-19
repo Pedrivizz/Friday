@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -13,35 +13,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from "@/hooks/use-toast";
 import { Sparkles, X, BrainCircuit, Wand2 } from 'lucide-react';
-import { format } from 'date-fns';
-import { es } from 'date-fns/locale';
 
 const formSchema = z.object({
   prompt: z.string().min(1, {
     message: "Por favor, introduce un prompt.",
   }),
 });
-
-function DateTimeDisplay() {
-  const [currentDateTime, setCurrentDateTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentDateTime(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formattedDate = format(currentDateTime, "eeee, d 'de' MMMM 'de' yyyy", { locale: es });
-  const formattedTime = format(currentDateTime, "h:mm:ss a");
-
-  return (
-    <div className="text-center mb-6 text-muted-foreground">
-      <p className="text-lg">{formattedDate}</p>
-      <p className="text-2xl font-bold text-foreground">{formattedTime}</p>
-    </div>
-  );
-}
 
 export function FridayClient() {
   const [response, setResponse] = useState<GenerateInitialResponseOutput | null>(null);
@@ -80,7 +57,6 @@ export function FridayClient() {
 
   return (
     <div className="w-full max-w-3xl mx-auto py-8 sm:py-12 px-4">
-      <DateTimeDisplay />
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <FormField
