@@ -67,7 +67,7 @@ export function FridayClient() {
                 <FormLabel className="sr-only">Prompt</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Pregúntame lo que sea... por ejemplo, '¿Cuál es la capital de Francia?'"
+                    placeholder="Pregúntame lo que sea..."
                     className="resize-none text-base min-h-[120px] shadow-sm"
                     {...field}
                   />
